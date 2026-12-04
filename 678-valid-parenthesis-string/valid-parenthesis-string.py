@@ -1,14 +1,14 @@
 class Solution:
     def checkValidString(self, s: str) -> bool:
         n=len(s)
-        opeen=0
+        open=0
         close=0
         for i in s:
             if i=='(' or i=='*':
-                opeen+=1
+                open+=1
             else:
-                opeen-=1
-            if opeen<0:
+                open-=1
+            if open<0:
                 return False
         for i in range(n-1,-1,-1):
             if s[i]==')' or s[i]=='*':
@@ -18,3 +18,4 @@ class Solution:
             if close<0:
                 return False
         return True
+
