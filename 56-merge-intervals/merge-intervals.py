@@ -1,14 +1,15 @@
 class Solution:
     def merge(self, intervals: list[list[int]]) -> list[list[int]]:
-        intervals.sort()
-        res=[]
-        for i in intervals:
-            if not res or i[0]>res[-1][1]:
-                res.append(i)
+        intervals.sort(key=lambda x:x[0])
+        l=[]
+        l.append(intervals[0])
+        
+        for i,j in intervals[1:]:
+            if l[-1][1]>=i:
+                l[-1][1]=max(l[-1][1],j)  
             else:
-                res[-1][1]=max(i[1],res[-1][1])
-        return res
-
+                l.append([i,j])
+        return l
 
         
         
