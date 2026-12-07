@@ -11,16 +11,18 @@ class Solution:
                 if hamsters[first+1]=='F':
                     return True
             return False
-        possible=[]
+        c=0
         for i in range(n):
             if hamsters[i]=='H':
                 if check(i)==False:
                     if i+1<n and hamsters[i+1]=='.':
                         hamsters[i+1]='F'
+                        c+=1
                     elif i-1>=0 and hamsters[i-1]=='.':
                         hamsters[i-1]='F'
+                        c+=1
                     else:
                         return -1
-        return hamsters.count('F')
+        return c
             
         
