@@ -1,20 +1,13 @@
 class Solution:
-    def arrayRankTransform(self, arr: List[int]) -> List[int]:
-        new=[]
-        p=sorted(arr)
-        #print(p)
+    def arrayRankTransform(self, arr: list[int]) -> list[int]:
+        nums=sorted(arr)
         d={}
-        c=0
-        for i in range(len(p)):
-            if p[i] not in d:
-                d[p[i]]=c
+        c=1
+        l=[]
+        for i in nums:
+            if i not in d:
+                d[i]=c
                 c+=1
-        #print (p,d)
-        for i in range(len(arr)):
-            if arr[i] in d:
-                new.append(d[arr[i]]+1)
-        return new
-    
-        
-    
-            
+        for i in arr:
+            l.append(d[i])
+        return l
