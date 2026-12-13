@@ -6,7 +6,7 @@ class Solution:
         mp={}
         while(j<n):
             mp[nums[j]]=mp.get(nums[j],0)+1
-            while mp.get(0,0)>k:
+            if mp.get(0,0)>k:
                 mp[nums[i]]-=1
                 if mp[nums[i]]==0:
                     del mp[nums[i]]
