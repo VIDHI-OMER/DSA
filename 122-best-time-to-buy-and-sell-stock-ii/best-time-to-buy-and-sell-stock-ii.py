@@ -9,9 +9,9 @@ class Solution:
             if (idx,buy) in d:
                 return d[(idx,buy)]
             #allowed to buy (if buying we will do minus for profit so have took that)
-            if buy:
+            if buy:                #took to buy or not
                 profit=max(-prices[idx]+solve(idx+1,0),solve(idx+1,1))
-            else:
+            else:                  #took to sell or not
                 profit=max(prices[idx]+solve(idx+1,1),solve(idx+1,0))
             d[(idx,buy)]=profit
             return d[(idx,buy)]
