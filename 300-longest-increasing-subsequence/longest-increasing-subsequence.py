@@ -1,9 +1,27 @@
 class Solution:
     def lengthOfLIS(self, arr: list[int]) -> int:
         n=len(arr)
-        dp=[1]*n
+        if n==0:
+            return 0
+        lst=[arr[0]]
+        def bst(tar):
+            l=0
+            r=len(lst)-1
+            ans=-1
+            while(l<=r):
+                mid=(l+r)//2
+                if lst[mid]>=tar:
+                    ans=mid
+                    r=mid-1
+                elif lst[mid]<tar:
+                    l=mid+1
+            return ans
+
         for i in range(1,n):
-            for j in range(i+1):
-                if arr[j]<arr[i]:
-                    dp[i]=max(dp[i],dp[j]+1)
-        return max(dp)
+            if lst[-1]<arr[i]:
+                lst.append(arr[i])
+            else:
+                idx=bst(arr[i])
+                lst[idx]=arr[i]
+        return len(lst)
+
