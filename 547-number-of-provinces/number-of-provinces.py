@@ -1,23 +1,24 @@
 class Solution:
-    from collections import defaultdict
     def findCircleNum(self, isConnected: List[List[int]]) -> int:
-        d=defaultdict(list)
-        for i in range(len(isConnected)):
-            for j  in range(len(isConnected)):
-                if(isConnected[i][j]==1 and i!=j):
-                    d[i].append(j)
-        vis=set()
-        
+        V=len(isConnected)
+        adj=[[] for _ in range(V)]
+        for i in range(V):
+            for j in range(V):
+                if isConnected[i][j]==1 and i!=j:
+                    adj[i].append(j)           
+        c=0
+        vis=[0]*V
         def dfs(node):
-            vis.add(node)
-            for ngh in d[node]:
-                if(ngh not in vis):
-                    dfs(ngh)
-        c=0       
-        for i in range(len(isConnected)):
-            if i not in vis:
+            vis[node]=1
+            for nei in adj[node]:
+                if not vis[nei]:
+                    dfs(nei)
+        for i in range(V):
+            if not vis[i]:
                 dfs(i)
-                c+=1 
-        return c          
-
+                c+=1
+        return c
+        
+        
+       
         
