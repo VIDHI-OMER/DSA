@@ -1,5 +1,6 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        bulbs.sort()
         mp={}
         l=[]
         for i in bulbs:
@@ -7,6 +8,6 @@ class Solution:
         for i in mp:
             if mp[i]%2!=0:
                 l.append(i)
-        l.sort()
+        
         return l
 
